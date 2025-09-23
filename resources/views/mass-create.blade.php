@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title></title>
+        <title>Carga masiva de usuarios</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <style>
             .upload-container {
@@ -109,7 +109,7 @@
                             
                             <div class="upload-area" id="uploadArea">
                                 <h5>Haz clic para seleccionar un archivo CSV</h5>
-                                <input type="file" name="file" id="fileInput" accept=".csv" class="d-none" required>
+                                <input type="file" name="csv_file" id="fileInput" accept=".csv" class="d-none" required>
                                 <button type="button" class="btn btn-primary mt-2" onclick="document.getElementById('fileInput').click()">
                                     Buscar archivo
                                 </button>
