@@ -48,7 +48,7 @@
         
         <div class="container mt-4">
             <div class="row justify-content-center">
-                <div class="col-8">
+                <div class="col-10">
                     <div class="upload-container">
                         <div class="text-center mb-4">
                             <h1 class="h3">Carga Masiva de Usuarios</h1>
@@ -59,7 +59,7 @@
                         @if(session('success'))
                             <div class="alert alert-success alert-dismissible fade show">
                                 <i class="fas fa-check-circle"></i> 
-                                <strong>¡Éxito!</strong> {{ session('success') }}
+                                <strong>¡Exito!</strong> {{ session('success') }}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                             </div>
                         @endif

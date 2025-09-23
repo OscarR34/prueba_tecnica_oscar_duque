@@ -41,8 +41,7 @@ class UsersController extends Controller
 
     public function edit($id)
     {
-        // return response('Error 404: Page Not Found', 404);
-        $user = User::findOrFail($id);
+        $user = User::findOrFail($id);  // si no lo encuentra lanza un 404
         return view('edit', compact('user'));
     }
 
@@ -52,16 +51,15 @@ class UsersController extends Controller
         // buscar el usuario por id
         $user = User::findOrFail($id);
         
-        $data = $request->validated();
+        $data = $request->validated();  // obtengo datos validados del form
         
-        // solo actualizar la contraseña si se proporciona una nueva
-        if (empty($data['password'])) {
+        if (empty($data['password'])) { // si no se llena la contraseña, no se actualiza
             unset($data['password']);
-        } else {
+        } else {    // si se llena la contraseña, se encripta
             $data['password'] = Hash::make($data['password']);
         }
         
-        $user->update($data);
+        $user->update($data);  // actualizo el usuario con los datos
         
         return redirect()->route('users.index')->with('success', 'Usuario actualizado exitosamente.');
     }
@@ -70,11 +68,11 @@ class UsersController extends Controller
     {
         $user = User::find($id);
     
-        if (!$user) {
+        if (!$user) {   // si no encuentra el usuario, error
             return redirect()->route('users.index')->with('error', 'Usuario no encontrado.');
         }
         
-        $user->delete();
+        $user->delete();    // elimina el usuario
         return redirect()->route('users.index')->with('success', 'Usuario eliminado correctamente.');
     }
 

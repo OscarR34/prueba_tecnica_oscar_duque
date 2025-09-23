@@ -22,7 +22,7 @@ class UserRequest extends FormRequest
      */
     public function rules(): array
     {
-        $userId = $this->route('id'); // Para update, sera null en create
+        $userId = $this->route('id'); // obtengo el id del usuario si es edicion
 
         return [
             'name' => 'required|string|min:1|max:255',
@@ -30,7 +30,7 @@ class UserRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore($userId)
+                Rule::unique('users')->ignore($userId)  // unico en la tabla users, si esta editando ignora el id
             ],
             'phone' => [
                 'required',
@@ -44,6 +44,7 @@ class UserRequest extends FormRequest
                 'max:20', 
                 Rule::unique('users')->ignore($userId)
             ],
+            //          si el metodo es post es obligatorio, sino (put) es opcional
             'password' => $this->isMethod('post') ? 'required|string|min:8|confirmed' : 'nullable|string|min:8|confirmed',
         ];
     }
