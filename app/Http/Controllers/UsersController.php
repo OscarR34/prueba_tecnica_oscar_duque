@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Http\Requests\UserRequest;
+use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
@@ -16,12 +18,24 @@ class UsersController extends Controller
     public function create()
     {
         // return response('Error 500: Internal Server Error', 500);
+        // me retorna al formulario crear usuario
         return view('create');
     }
 
-    public function store(Request $request)
+    public function store(UserRequest $request)
     {
-        return response()->json(['error' => 'Method not implemented'], 501);
+        // return response()->json(['error' => 'Method not implemented'], 501);
+        
+        // crear usuario con los datos validados
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'dni' => $request->dni,
+            'password' => Hash::make($request->password),
+        ]);
+
+        return redirect()->route('users.index')->with('success', 'Usuario creado exitosamente.');
     }
 
     public function edit($id)

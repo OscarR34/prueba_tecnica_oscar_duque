@@ -7,7 +7,73 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     </head>
     <body>
-        <h1>CREATE USER</h1>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <div class="container">
+            <div class="col-12 text-center mt-5">
+                <h2>Crear usuario</h2>
+            </div>
+
+            <div class="row d-flex justify-content-center">
+                <div class="col-8 rounded shadow p-3 mt-3">
+                    <form action="{{route('users.store')}}" method="POST">
+                        @csrf
+                        
+                        <div class="mb-3">
+                            <input name="name" type="text" class="form-control" placeholder="Nombre del usuario">
+                            @error('name') 
+                                <div class="text-danger small">
+                                    {{ $message }}
+                                </div> 
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="email" type="email" class="form-control" placeholder="Correo del usuario">
+                            @error('email')
+                                <div class="text-danger small">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="phone" type="text" class="form-control" placeholder="Teléfono del usuario">
+                            @error('phone')
+                                <div class="text-danger small">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="dni" type="text" class="form-control" placeholder="DNI del usuario">
+                            @error('dni')
+                                <div class="text-danger small">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="password" type="password" class="form-control" placeholder="Contraseña">
+                            @error('password')
+                                <div class="text-danger small">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="password_confirmation" type="password" class="form-control" placeholder="Confirmar contraseña">
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="{{route('users.index')}}" class="btn btn-secondary">Volver</a>
+                            <button type="submit" class="btn btn-primary">Registrar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxMxD2scQbITxI" crossorigin="anonymous"></script>
     </body>
 </html>
