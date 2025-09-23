@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Requests\UserRequest;
+use App\Http\Requests\MassRequest;
 use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
@@ -48,12 +49,12 @@ class UsersController extends Controller
     public function update(UserRequest $request, $id)
     {
         // return response()->json(['error' => 'Method not implemented'], 501);
-        // Buscar el usuario por id
+        // buscar el usuario por id
         $user = User::findOrFail($id);
         
         $data = $request->validated();
         
-        // Solo actualizar la contraseña si se proporciona una nueva
+        // solo actualizar la contraseña si se proporciona una nueva
         if (empty($data['password'])) {
             unset($data['password']);
         } else {
@@ -83,12 +84,14 @@ class UsersController extends Controller
 
     public function massCreate()
     {
-        return response()->json(['error' => 'Mass creation view not implemented'], 501);
+        // return response()->json(['error' => 'Mass creation view not implemented'], 501);
+        return view('mass-create');
     }
 
-    public function massStore(Request $request)
+    public function massStore(MassRequest $request)
     {
         return response()->json(['error' => 'Mass store method not implemented'], 501);
+        
     }
 
     public function massPreview(Request $request)

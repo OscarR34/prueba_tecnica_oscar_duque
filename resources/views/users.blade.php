@@ -6,6 +6,7 @@
         <title>Users - {{ config('app.name', 'Laravel') }}</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @else
@@ -58,11 +59,36 @@
                 <a href="{{ route('users.create') }}" class="btn-create">
                     Crear usuarios
                 </a>
+
+                <a href="{{ route('users.mass-create') }}" class="btn-create">Carga masiva</a>
             </div>
 
             <div class="user-count">
                 Total de usuarios: {{ $users->count() }}
             </div>
+
+            <!-- mensajes si se creo un usuario -->
+            @if(session('success'))
+                <div id="alerta" class="alert alert-success alert-dismissible fade show text-center" role="alert">
+                    <i class="fas fa-check-circle"></i> {{ session('success') }}
+                </div>
+            @endif
+
+            <!-- mensajes si hubo un error -->
+            @if(session('error'))
+                <div id="alerta" class="alert alert-danger alert-dismissible fade show text-center" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> {{ session('error') }}
+                </div>
+            @endif
+
+            <script>
+                const alerta = document.getElementById('alerta');
+                setTimeout(() => {
+                    if(alerta) {
+                        alerta.style.display = 'none';
+                    }
+                }, 5000);
+            </script>
 
             <table>
                 <thead>
@@ -104,5 +130,14 @@
                 </tbody>
             </table>
         </div>
+
+
+
+
+
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     </body>
 </html>
