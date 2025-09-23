@@ -67,7 +67,14 @@ class UsersController extends Controller
 
     public function destroy($id)
     {
-        return response('Error 403: Access Denied - Insufficient permissions', 403);
+        $user = User::find($id);
+    
+        if (!$user) {
+            return redirect()->route('users.index')->with('error', 'Usuario no encontrado.');
+        }
+        
+        $user->delete();
+        return redirect()->route('users.index')->with('success', 'Usuario eliminado correctamente.');
     }
 
     // ==================================================
