@@ -13,23 +13,23 @@
             </div>
 
             <div class="row d-flex justify-content-center">
-                <div class="col-8 rounded shadow p-3 mt-3">
+                <div class="col-6 rounded shadow p-4 mt-3">
                     <form action="{{route('users.store')}}" method="POST">
                         @csrf
                         
                         <div class="mb-3">
                             <input name="name" type="text" class="form-control" placeholder="Nombre del usuario">
                             @error('name') 
-                                <div class="text-danger small">
+                                <div class="alert alert-danger p-2 mt-1 small" role="alert">
                                     {{ $message }}
-                                </div> 
+                                </div>
                             @enderror
                         </div>
 
                         <div class="mb-3">
                             <input name="email" type="email" class="form-control" placeholder="Correo del usuario">
                             @error('email')
-                                <div class="text-danger small">
+                                <div class="alert alert-danger p-2 mt-1 small" role="alert">
                                     {{ $message }}
                                 </div>
                             @enderror
@@ -38,7 +38,7 @@
                         <div class="mb-3">
                             <input name="phone" type="text" class="form-control" placeholder="Teléfono del usuario">
                             @error('phone')
-                                <div class="text-danger small">
+                                <div class="alert alert-danger p-2 mt-1 small" role="alert">
                                     {{ $message }}
                                 </div>
                             @enderror
@@ -47,7 +47,7 @@
                         <div class="mb-3">
                             <input name="dni" type="text" class="form-control" placeholder="DNI del usuario">
                             @error('dni')
-                                <div class="text-danger small">
+                                <div class="alert alert-danger p-2 mt-1 small" role="alert">
                                     {{ $message }}
                                 </div>
                             @enderror
@@ -56,7 +56,7 @@
                         <div class="mb-3">
                             <input name="password" type="password" class="form-control" placeholder="Contraseña">
                             @error('password')
-                                <div class="text-danger small">
+                                <div class="alert alert-danger p-2 mt-1 small" role="alert">
                                     {{ $message }}
                                 </div>
                             @enderror

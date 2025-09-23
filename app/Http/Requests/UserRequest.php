@@ -22,7 +22,7 @@ class UserRequest extends FormRequest
      */
     public function rules(): array
     {
-        $userId = $this->route('id'); // Para update, será null en create
+        $userId = $this->route('id'); // Para update, sera null en create
 
         return [
             'name' => 'required|string|min:1|max:255',
@@ -44,7 +44,7 @@ class UserRequest extends FormRequest
                 'max:20', 
                 Rule::unique('users')->ignore($userId)
             ],
-            'password' => 'required|string|min:8|confirmed',
+            'password' => $this->isMethod('post') ? 'required|string|min:8|confirmed' : 'nullable|string|min:8|confirmed',
         ];
     }
 
@@ -55,16 +55,16 @@ class UserRequest extends FormRequest
             'name.min' => 'El nombre no debe estar vacío.',
             'name.max' => 'El nombre es demasiado largo.',
             
-            'email.required' => 'El email es obligatorio.',
-            'email.email' => 'El formato del email no es válido.',
-            'email.max' => 'El email es demasiado largo.',
-            'email.unique' => 'Este email ya está registrado.', 
+            'email.required' => 'El correo es obligatorio.',
+            'email.email' => 'El formato del correo no es valido.',
+            'email.max' => 'El correo es demasiado largo.',
+            'email.unique' => 'Este correo ya está registrado.', 
             
             'phone.required' => 'El teléfono es obligatorio.',
             'phone.max' => 'El teléfono es demasiado largo.',
             'phone.unique' => 'Este teléfono ya está registrado.',
             
-            'dni.required' => 'El DNI es obligatorio.',
+            'dni.required' => 'El documento es obligatorio.',
             'dni.max' => 'El DNI es demasiado largo.',
             'dni.unique' => 'Este DNI ya está registrado.',
             

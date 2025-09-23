@@ -84,7 +84,7 @@
                             <td>{{ $user->email }}</td>
                             <td>{{ $user->phone ?? 'N/A' }}</td>
                             <td>{{ $user->dni ?? 'N/A' }}</td>
-                            <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
+                            <td>{{ $user->created_at->format('d/m/Y h:i A') }}</td>
                             <td>
                                 <a href="{{ route('users.edit', $user->id) }}" class="btn-edit">Editar</a>
                                 <form style="display: inline;" method="POST" action="{{ route('users.destroy', $user->id) }}">

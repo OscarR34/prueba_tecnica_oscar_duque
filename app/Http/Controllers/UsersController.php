@@ -40,12 +40,29 @@ class UsersController extends Controller
 
     public function edit($id)
     {
-        return response('Error 404: Page Not Found', 404);
+        // return response('Error 404: Page Not Found', 404);
+        $user = User::findOrFail($id);
+        return view('edit', compact('user'));
     }
 
-    public function update(Request $request, $id)
+    public function update(UserRequest $request, $id)
     {
-        return response()->json(['error' => 'Method not implemented'], 501);
+        // return response()->json(['error' => 'Method not implemented'], 501);
+        // Buscar el usuario por id
+        $user = User::findOrFail($id);
+        
+        $data = $request->validated();
+        
+        // Solo actualizar la contraseña si se proporciona una nueva
+        if (empty($data['password'])) {
+            unset($data['password']);
+        } else {
+            $data['password'] = Hash::make($data['password']);
+        }
+        
+        $user->update($data);
+        
+        return redirect()->route('users.index')->with('success', 'Usuario actualizado exitosamente.');
     }
 
     public function destroy($id)
