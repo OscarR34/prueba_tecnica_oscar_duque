@@ -22,16 +22,16 @@ class MassRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'csv_file' => 'required|file|mimes:csv,txt|max:5120', // 5MB
+            'file' => 'required|file|mimes:csv,txt|max:5120', // 5MB
         ];
     }
 
     public function messages(): array
     {
         return [
-            'csv_file.required' => 'Debes seleccionar un archivo CSV',
-            'csv_file.mimes' => 'El archivo debe ser CSV (extensión .csv o .txt)',
-            'csv_file.max' => 'El archivo no debe superar 5MB',
+            'file.required' => 'Debes seleccionar un archivo CSV',
+            'file.mimes' => 'El archivo debe ser CSV (extensión .csv o .txt)',
+            'file.max' => 'El archivo no debe superar 5MB',
         ];
     }
 }

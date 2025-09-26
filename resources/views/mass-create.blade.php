@@ -104,12 +104,12 @@
                         </div>
 
                         <!-- seccion subir archivo -->
-                        <form action="" method="POST" enctype="multipart/form-data" id="uploadForm">
+                        <form action="{{ route('users.mass-store') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
                             @csrf
                             
                             <div class="upload-area" id="uploadArea">
                                 <h5>Haz clic para seleccionar un archivo CSV</h5>
-                                <input type="file" name="csv_file" id="fileInput" accept=".csv" class="d-none" required>
+                                <input type="file" name="file" id="fileInput" accept=".csv" class="d-none" required>
                                 <button type="button" class="btn btn-primary mt-2" onclick="document.getElementById('fileInput').click()">
                                     Buscar archivo
                                 </button>
